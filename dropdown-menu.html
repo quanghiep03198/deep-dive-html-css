@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+	</head>
+	<style>
+		button {
+			height: 32px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			background-color: #171717;
+			color: #fafafa;
+			padding: 2px 8px;
+			border-radius: 4px;
+			font-weight: 600;
+			&:hover {
+				opacity: 0.8;
+			}
+		}
+
+		[popover] {
+			display: none;
+			inset: auto;
+			top: anchor(bottom);
+			left: anchor(left);
+			margin-block-start: 4px;
+			position: absolute;
+			background-color: #fff;
+			border-radius: 4px;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			outline: none;
+			border: 1px solid #e5e5e5;
+			width: 320px;
+			transition: display 0.2s allow-discrete, opacity 0.2s ease,
+				scale 0.2s cubic-bezier(0.455, 0.03, 0.515, 0.955);
+			font-size: 14px;
+			opacity: 0;
+			scale: 0.95;
+			transform-origin: top left;
+			&:popover-open {
+				display: block;
+				opacity: 1;
+				scale: 1;
+				@starting-style {
+					display: block;
+					opacity: 0;
+					scale: 0.95;
+				}
+			}
+
+			& > ul {
+				padding: 8px;
+				margin: 0px;
+				display: flex;
+				flex-direction: column;
+				row-gap: 4px;
+			}
+			& > ul li {
+				list-style: none;
+				padding: 3px 8px;
+				border-radius: 4px;
+				height: 24px;
+				display: flex;
+				align-items: center;
+				transition: colors 0.2s ease-in-out;
+				cursor: pointer;
+			}
+			& > ul li span[aria-keyshortcuts] {
+				margin-left: auto;
+				color: #737373;
+				font-size: 12px;
+			}
+			& > ul li:hover {
+				background-color: #f5f5f5;
+			}
+
+			@position-try-left {
+				inset: unset;
+				top: anchor(bottom);
+				right: anchor(right);
+			}
+		}
+	</style>
+	<body style="overflow: hidden">
+		<button id="dropdown-menu-trigger" popovertarget="dropdown-menu-content">
+			Open
+		</button>
+		<div id="dropdown-menu-content" popover>
+			<ul>
+				<li>My Account</li>
+				<li>Profile</li>
+				<li>Billing</li>
+				<li>
+					<span>Settings</span>
+					<span aria-keyshortcuts="Ctrl+S">⌘S</span>
+				</li>
+			</ul>
+		</div>
+	</body>
+</html>
